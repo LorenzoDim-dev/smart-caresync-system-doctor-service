@@ -32,9 +32,9 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
     @Override
-    public DoctorResponse getDoctorById(Long doctorID) {
-        Doctor doctor = doctorRepository.findById(doctorID)
-                .orElseThrow(() -> new DoctorNotFoundException("Doctor with id " + doctorID + " not found"));
+    public DoctorResponse getDoctorById(Long doctorId) {
+        Doctor doctor = doctorRepository.findById(doctorId)
+                .orElseThrow(() -> new DoctorNotFoundException("Doctor with id " + doctorId + " not found"));
         return doctorMapper.toResponse(doctor);
     }
 
@@ -49,9 +49,7 @@ public class DoctorServiceImpl implements DoctorService {
     public List<DoctorResponse> getAllDoctors(int page, int size) {
         Pageable pageRequest = PageRequest.of(page, size);
 
-        return doctorMapper.toResponseList(
-                doctorRepository.findAll(pageRequest).getContent()
-        );
+        return doctorMapper.toResponseList(doctorRepository.findAll(pageRequest).getContent());
     }
 
     @Override

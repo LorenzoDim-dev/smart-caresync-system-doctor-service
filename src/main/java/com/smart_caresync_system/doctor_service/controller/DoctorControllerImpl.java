@@ -23,8 +23,8 @@ public class DoctorControllerImpl implements DoctorController {
     }
 
     @Override
-    public ResponseEntity<DoctorResponse> getDoctorById(Long doctorID) {
-        DoctorResponse doctorResponse = doctorService.getDoctorById(doctorID);
+    public ResponseEntity<DoctorResponse> getDoctorById(Long doctorId) {
+        DoctorResponse doctorResponse = doctorService.getDoctorById(doctorId);
         return ResponseEntity.status(HttpStatus.OK).body(doctorResponse);
     }
 

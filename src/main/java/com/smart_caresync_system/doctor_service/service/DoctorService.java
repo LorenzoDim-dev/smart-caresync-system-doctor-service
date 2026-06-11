@@ -9,7 +9,7 @@ public interface DoctorService {
 
     DoctorResponse createNewDoctor(DoctorRequest request);
 
-    DoctorResponse getDoctorById(Long doctorID);
+    DoctorResponse getDoctorById(Long doctorId);
 
     DoctorResponse getDoctorBySSN(String doctorSSN);
 
