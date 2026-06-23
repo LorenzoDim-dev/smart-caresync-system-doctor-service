@@ -5,6 +5,7 @@ import com.smart_caresync_system.doctor_service.config.kafka.event.AppointmentRe
 import com.smart_caresync_system.doctor_service.config.kafka.event.AppointmentScheduledEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -16,8 +17,12 @@ public class AppointmentConsumer {
             groupId = "doctor-group",
             containerFactory = "appointmentScheduledEventContainerFactory"
     )
-    public void consumeScheduledEvent(AppointmentScheduledEvent event) {
+    public void consumeScheduledEvent(AppointmentScheduledEvent event, @Header("correlation-id") String correlationId, @Header("event-type") String eventType,
+                                      @Header("event-version") String eventVersion) {
         log.info("Doctor Service received appointment scheduled event: {}", event);
+        log.info("Correlation ID: {}", correlationId);
+        log.info("Event Type: {}", eventType);
+        log.info("Event Version: {}", eventVersion);
 
     }
 
